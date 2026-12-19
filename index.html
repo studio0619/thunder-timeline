@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head data-own>
+<meta charset="utf-8" data-own>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-own>
+<title data-own>光聚雷霆成軍進度甘特圖</title>
+<meta name="claude:search" content="職業籃球隊成軍籌備的可編輯甘特圖，從 2026 年 12 月排到 2027 年 10 月開季，按聯盟加盟、公司變更、政府專戶、主場、招募、建隊、行銷、商務、啦啦隊與賽務分組。可直接在圖上或工作清單中修改日期、狀態、進度、主責與前置依賴，新增或刪除工作，並匯出 CSV。奶油色底、深藍與籃球橘的運動風格，配彈跳籃球與球場線條。" data-own>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-own>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" data-own>
+<style data-own>
+:root{color-scheme:light dark;
+  --cream:light-dark(#FFF8ED,#0E1630);--navy:light-dark(#14213D,#F4EBDD);--ink2:light-dark(#3A4468,#B9C2DD);
+  --white:light-dark(#FFFFFF,#172243);--line:light-dark(#EAD9BE,#2A3760);--peach:light-dark(#FFF1DC,#1D2A52);--soft:light-dark(#FFFBF3,#131D3B);
+  --bar:light-dark(#14213D,#C9D2EC);--orange:#FF6B00;--pink:#FF3E7F;--yellow:#FFC93C;--green:#1F8A5B;--hero:light-dark(#FFF3DC,#121C3A);
+  --num:'Baloo 2','Noto Sans TC',sans-serif;--lw:260px;--rh:36px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--navy);font:16px/1.6 'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){:root{--lw:150px}}
+</style>
+</head>
+<body>
+
+<style data-own>
+.hero{position:relative;overflow:hidden;padding:44px 24px 40px;background:linear-gradient(180deg,var(--hero),var(--cream));border-bottom:4px solid var(--navy)}
+.court{position:absolute;inset:0;pointer-events:none;opacity:.12}
+.court svg{position:absolute}
+.hero-in{max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--cream);padding:7px 16px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:18px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,107,0,0)}0%,100%{box-shadow:0 0 0 0 rgba(255,107,0,.55)}}
+.hero h1{font-size:clamp(32px,5.2vw,52px);font-weight:900;line-height:1.15;margin:0 0 16px;max-width:17em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.sub{font-size:17px;color:var(--ink2);max-width:62ch;margin:0 0 22px;font-weight:500}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:900px}
+.sc{background:#14213D;color:#fff;border-radius:16px;padding:14px 16px;border-bottom:5px solid var(--orange)}
+.sc:nth-child(2){border-bottom-color:var(--pink)}.sc:nth-child(3){border-bottom-color:var(--yellow)}.sc:nth-child(4){border-bottom-color:var(--green)}
+.sc .n{font:800 32px/1.15 var(--num);color:var(--yellow);font-variant-numeric:tabular-nums}
+.sc .n small{font:500 14px 'Noto Sans TC',sans-serif;color:#C9D2EC;margin-left:4px}
+.sc .l{font-size:14px;font-weight:700}.sc .c{font-size:13px;color:#C9D2EC}
+.ball{position:absolute;right:max(24px,calc((100vw - 1240px)/2 + 10px));top:40px;width:190px;height:290px;z-index:1}
+.ball div{width:180px;height:180px;animation:hop 1.5s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 100%}
+.ball svg{width:100%;height:100%;animation:spin 6s linear infinite}
+.ball b{position:absolute;left:30px;bottom:0;width:130px;height:18px;border-radius:50%;background:rgba(20,33,61,.18);animation:shd 1.5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes hop{0%,100%{transform:translateY(90px) scale(1.06,.92)}50%{transform:translateY(0)}}
+@keyframes shd{50%{transform:scale(.55);opacity:.45}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.ball{width:80px;height:120px;top:14px;right:10px}.ball div{width:72px;height:72px}.ball b{width:50px;left:12px;height:8px}@keyframes hop{0%,100%{transform:translateY(38px)}50%{transform:translateY(0)}}}
+</style>
+<header class="hero" id="home">
+  <div class="court" aria-hidden="true">
+    <svg width="520" height="520" style="top:-140px;left:-140px" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="30"/></g></svg>
+    <svg width="760" height="420" style="right:-60px;bottom:-4px" viewBox="0 0 790 430"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M95 430V360a300 300 0 0 1 600 0v70"/><path d="M245 430V200h300v230"/><circle cx="395" cy="200" r="95"/></g></svg>
+  </div>
+  <div class="hero-in">
+    <span class="badge"><i></i>光聚雷霆成軍｜進度追蹤（可編輯）</span>
+    <h1>距 10/24 開季還有 <em id="h-days">—</em> 天，整體進度 <em id="h-pg">—</em></h1>
+    <p class="sub">依 12/19 週進度表與組織職掌建議排程。點甘特圖上任一橫條、或到「工作清單」直接改日期、狀態與進度，所有數字會即時重算。</p>
+    <div class="board">
+      <div class="sc"><div class="n" id="b-doing">—</div><div class="l">進行中</div><div class="c">依目前狀態</div></div>
+      <div class="sc"><div class="n" id="b-late">—</div><div class="l">延誤</div><div class="c">狀態為延誤，或已過結束日未完成</div></div>
+      <div class="sc"><div class="n" id="b-done">—</div><div class="l">已完成</div><div class="c" id="b-total">共 — 項</div></div>
+      <div class="sc"><div class="n" id="b-next">—<small>天</small></div><div class="l">下個董事長檢查點</div><div class="c" id="b-nextn">—</div></div>
+    </div>
+  </div>
+  <div class="ball" aria-hidden="true"><div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FF6B00" stroke="#14213D" stroke-width="3"/><path d="M4 50h92M50 4v92M14 14c18 18 18 54 0 72M86 14c-18 18-18 54 0 72" stroke="#14213D" stroke-width="3" fill="none"/></svg></div><b></b></div>
+</header>
+
+<style data-own>
+.tabbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--cream) 96%,transparent);backdrop-filter:blur(6px);border-bottom:3px solid var(--navy);padding:10px 16px}
+.tabs{display:flex;gap:8px;max-width:1240px;margin:0 auto;overflow-x:auto;scrollbar-width:none;align-items:center}
+.tab{flex:none;display:flex;align-items:center;gap:7px;border:2.5px solid var(--navy);background:var(--white);border-radius:999px;padding:6px 14px 6px 6px;min-height:44px;cursor:pointer;font-size:15px;font-weight:700}
+.tab .k{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-size:13px}
+.tab[aria-selected=true]{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:2px 2px 0 var(--navy)}
+.tab[aria-selected=true] .k{background:#14213D;color:#fff}
+.save{margin-left:auto;flex:none;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--peach);color:var(--ink2);white-space:nowrap}
+.save.ok{background:var(--green);color:#fff}.save.busy{background:var(--yellow);color:#14213D}.save.warn{background:var(--pink);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:0 20px}
+.page{padding:34px 0 60px}.page[hidden]{display:none}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.sb{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:22px;background:var(--orange);color:#fff;box-shadow:3px 3px 0 var(--navy)}
+.head h2{font-size:clamp(24px,3vw,30px);font-weight:900;margin:0;line-height:1.2}
+.lead{color:var(--ink2);margin:0 0 16px;max-width:70ch}
+.pill{display:inline-block;background:var(--orange);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;margin:26px 0 12px}
+.btn{border:2.5px solid var(--navy);background:var(--yellow);color:#14213D;font-weight:700;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;box-shadow:3px 3px 0 var(--navy);font-size:15px}
+.btn.ghost{background:var(--white);color:var(--navy);box-shadow:none}
+.btn.dark{background:#14213D;color:#fff;border-color:#14213D}
+.btn.del{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tools input[type=search],.tools select{min-height:44px;border:2.5px solid var(--navy);border-radius:999px;padding:0 16px;background:var(--white);font-size:16px}
+.tools input[type=search]{flex:1 1 220px;max-width:320px}
+.chip{border:2px solid var(--navy);background:var(--white);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;font-size:14px;font-weight:700;flex:none}
+.chip[aria-pressed=true]{background:#14213D;color:#fff;border-color:#14213D}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);font-weight:700;margin:2px 0 10px}
+.legend i{display:inline-block;width:22px;height:11px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+</style>
+<nav class="tabbar" aria-label="分頁">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="gantt" aria-selected="true"><span class="k">一</span>甘特圖</button>
+    <button class="tab" role="tab" data-tab="list" aria-selected="false"><span class="k">二</span>工作清單與更新</button>
+    <button class="tab" role="tab" data-tab="checks" aria-selected="false"><span class="k">三</span>檢查點與依賴</button>
+    <button class="tab" role="tab" data-tab="hire" aria-selected="false"><span class="k">四</span>招募批次</button>
+    <button class="tab" role="tab" data-tab="data" aria-selected="false"><span class="k">五</span>資料管理</button>
+    <span class="save" id="save">載入中…</span>
+  </div>
+</nav>
+
+<main>
+
+<style data-own>
+.gwrap{background:var(--white);border:2.5px solid var(--navy);border-radius:18px;overflow:hidden}
+.gscroll{overflow-x:auto}
+.grid{position:relative;min-width:1500px}
+.row{display:grid;grid-template-columns:var(--lw) 1fr;height:var(--rh);border-bottom:1.5px solid var(--line)}
+.lab{position:sticky;left:0;z-index:3;background:var(--white);font-size:13px;padding:0 10px 0 12px;display:flex;align-items:center;gap:7px;white-space:nowrap;border-right:2px solid var(--line);cursor:pointer;text-align:left;border-top:0;border-bottom:0;border-left:0}
+.lab span{overflow:hidden;text-overflow:ellipsis}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot.doing{background:var(--orange)}.dot.done{background:var(--green)}.dot.late{background:var(--pink)}.dot.hold{background:var(--yellow)}
+.trk{position:relative}
+.gh{height:42px;background:var(--peach)}
+.gh .lab{background:var(--peach);font-weight:900;font-size:15px;cursor:default}
+.gh .lab small{font-weight:700;color:var(--orange);font-size:12px}
+.thead{position:sticky;top:0;z-index:6}
+.thead .row{height:28px;background:#14213D;color:#fff;border-bottom:0}
+.thead .lab{background:#14213D;color:#C9D2EC;cursor:default;border-right-color:#3A4468}
+.m{position:absolute;top:0;bottom:0;border-left:1.5px solid #FF6B00;padding-left:6px;font:700 14px/28px var(--num);white-space:nowrap}
+.w{position:absolute;top:0;bottom:0;font:500 12px/28px var(--num);color:#C9D2EC;padding-left:3px}
+.vl{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);opacity:.6;pointer-events:none}
+.vl.mo{opacity:1;border-left-color:light-dark(#D9C4A3,#33416E)}
+.band{position:absolute;top:0;bottom:0;background:light-dark(#F3E9DA,#1A254A);pointer-events:none}
+.today{position:absolute;top:0;bottom:0;border-left:2.5px solid var(--pink);pointer-events:none;z-index:4}
+.today span{position:absolute;top:4px;left:-1px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;padding:0 7px;border-radius:0 8px 8px 0;white-space:nowrap}
+.b{position:absolute;top:8px;height:20px;background:var(--bar);border-radius:7px;cursor:pointer;border:0;padding:0;z-index:2;overflow:hidden}
+.b i{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 4px,rgba(255,255,255,.2) 4px 8px)}
+.b.c{background:var(--orange)}
+.b.late{background:var(--pink)}
+.b.done{background:var(--green)}
+.b.hold{background:var(--yellow)}
+.b.win{background:repeating-linear-gradient(45deg,var(--yellow) 0 5px,transparent 5px 10px);border:2px solid var(--yellow);z-index:1}
+.b.ms{width:16px!important;height:16px;top:10px;transform:translateX(-8px) rotate(45deg);border-radius:3px;border:2px solid var(--navy)}
+.b:hover,.b.sel{outline:3px solid var(--yellow);outline-offset:2px}
+.t{position:absolute;top:0;height:var(--rh);display:flex;align-items:center;font:600 12px var(--num);white-space:nowrap;color:var(--ink2);pointer-events:none;padding-left:7px;z-index:2}
+.row.hide{display:none}
+svg.dep{position:absolute;left:0;top:0;pointer-events:none;z-index:5;overflow:visible}
+.hint{font-size:13px;color:var(--ink2);margin:8px 0 0}
+</style>
+<section class="page" id="gantt" role="tabpanel">
+  <div class="head"><div class="sb">一</div><h2>成軍進度甘特圖</h2></div>
+  <p class="lead">橘色是關鍵路徑；綠色已完成、粉紅延誤、黃色暫停；黃色斜紋為政府受理／審查期間，淺底為春節假期。點橫條或左欄工作名稱即可編輯。</p>
+  <div class="tools">
+    <button class="btn" id="add1">＋ 新增工作</button>
+    <button class="chip" id="fCrit" aria-pressed="false">只看關鍵路徑</button>
+    <button class="chip" id="fOpen" aria-pressed="false">隱藏已完成</button>
+    <button class="chip" id="fDep" aria-pressed="false">顯示依賴箭頭</button>
+    <button class="chip" id="fToday">捲到本週</button>
+    <input type="search" id="gq" placeholder="🔍 搜尋工作、主責、成本編號" aria-label="搜尋甘特圖">
+  </div>
+  <div class="chips" id="gchips"></div>
+  <div class="legend">
+    <span><i style="background:var(--bar)"></i>一般</span><span><i style="background:var(--orange)"></i>關鍵路徑</span>
+    <span><i style="background:var(--green)"></i>已完成</span><span><i style="background:var(--pink)"></i>延誤</span>
+    <span><i style="background:repeating-linear-gradient(135deg,#ccc 0 4px,#fff 4px 8px)"></i>進度填色</span>
+    <span><i style="background:repeating-linear-gradient(45deg,var(--yellow) 0 4px,transparent 4px 8px);border:1.5px solid var(--yellow)"></i>官方期間</span>
+    <span><i style="background:var(--pink);width:3px"></i>今天</span>
+  </div>
+  <div class="gwrap"><div class="gscroll" id="gs"><div class="grid" id="grid"></div></div></div>
+  <p class="hint">表格可左右捲動，左欄固定。</p>
+</section>
+
+<style data-own>
+.twrap{overflow-x:auto;border:2.5px solid var(--navy);border-radius:16px;background:var(--white)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+thead th{background:#14213D;color:#fff;text-align:left;padding:11px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+tbody td{padding:8px 10px;border-top:1.5px solid var(--line);color:var(--ink2);vertical-align:middle}
+tbody tr:nth-child(even){background:var(--soft)}
+tr.gr td{background:var(--navy)!important;color:var(--cream);font-weight:900}
+td.nm{color:var(--navy);font-weight:700;min-width:220px}
+td.nm small{display:block;font-weight:500;color:var(--ink2)}
+.in{border:2px solid var(--line);border-radius:10px;background:var(--white);padding:6px 8px;font-size:15px;min-height:40px}
+.in:focus{border-color:var(--orange)}
+.in.d{width:150px}.in.p{width:76px;text-align:right;font-family:var(--num);font-weight:700}
+.in.st{width:104px}
+tr.late td.nm{color:var(--pink)}
+tr.done td{opacity:.7}
+.cnt{font-size:13px;color:var(--ink2);margin:10px 0 0}
+.edit{width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);background:var(--white);cursor:pointer;font-weight:900}
+.edit:hover{background:#14213D;color:#fff}
+</style>
+<section class="page" id="list" role="tabpanel" hidden>
+  <div class="head"><div class="sb">二</div><h2>工作清單與更新</h2></div>
+  <p class="lead">直接在表格改日期、狀態與進度，離開欄位就會套用；其他欄位（名稱、主責、前置依賴、成本編號）按右側 ✎ 編輯。</p>
+  <div class="tools">
+    <button class="btn" id="add2">＋ 新增工作</button>
+    <input type="search" id="lq" placeholder="🔍 搜尋工作、主責…" aria-label="搜尋清單">
+    <select id="lg" aria-label="工作流"><option value="">全部工作流</option></select>
+    <select id="ls" aria-label="狀態"><option value="">全部狀態</option></select>
+  </div>
+  <div class="twrap">
+    <table><thead><tr><th>工作</th><th>開始</th><th>結束</th><th>狀態</th><th>進度 %</th><th>主責</th><th></th></tr></thead><tbody id="lrows"></tbody></table>
+  </div>
+  <p class="cnt" id="lcnt"></p>
+</section>
+
+<style data-own>
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.cp{background:var(--white);border-radius:18px;padding:18px 20px;border-left:6px solid var(--orange);box-shadow:0 3px 0 rgba(20,33,61,.08)}
+.cp .when{font:800 30px/1.1 var(--num);color:var(--orange)}
+.cp h3{font-size:16px;margin:6px 0 6px;font-weight:900}
+.cp p{margin:0 0 8px;font-size:14px;color:var(--ink2)}
+.cp p b{color:var(--navy)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--peach);color:var(--orange)}
+.tag.done{background:var(--green);color:#fff}.tag.late{background:var(--pink);color:#fff}.tag.doing{background:var(--orange);color:#fff}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.path span{background:#14213D;color:#fff;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:2px 2px 0 var(--orange)}
+.path em{font-style:normal;color:var(--orange);font-weight:900}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{background:var(--white);border-radius:18px;padding:20px 22px;border-left:6px solid var(--yellow);box-shadow:0 3px 0 rgba(20,33,61,.08)}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:900}
+.card ul{margin:0;padding-left:1.2em;color:var(--ink2);font-size:15px}
+.card li{margin-bottom:6px}
+</style>
+<section class="page" id="checks" role="tabpanel" hidden>
+  <div class="head"><div class="sb">三</div><h2>董事長檢查點與依賴</h2></div>
+  <p class="lead">六個檢查點決定能否維持 10/24 開季。狀態與日期跟著甘特圖的「董事長檢查點」列更新。</p>
+  <span class="pill">3.1　檢查點與延誤備案</span>
+  <div class="cps" id="cps"></div>
+  <span class="pill">3.2　關鍵路徑</span>
+  <div class="path" id="cpath"></div>
+  <span class="pill">3.3　可同步與須等待</span>
+  <div class="two">
+    <div class="card"><h3>可同步推進</h3><ul>
+      <li>PLG 資料詢問、公司變更、運動部資格文件準備</li>
+      <li>各職務說明與履歷招募、場館詢問與現勘</li>
+      <li>春酒公關、品牌設計、贊助提案、啦啦隊模式規劃</li>
+      <li>共用同一份追蹤表，每週會議更新狀態、依賴與延誤影響</li></ul></div>
+    <div class="card"><h3>必須等待前置條件</h3><ul>
+      <li>運動部正式送件：須符合申請主體及受理期限（2/1–2/28 或 6/1–6/15）</li>
+      <li>主場合約與逐館技術配置：須先選館並確認聯盟要求</li>
+      <li>球員正式簽約及註冊：須依當季聯盟規章與加盟核准狀態</li>
+      <li>制服、裝備、場館採購下單：須書面規格確認與 6 月底董事長核准</li>
+      <li>主場全流程演練：須場館、技術、票務、醫療、安保和主要人員到位</li></ul></div>
+  </div>
+</section>
+
+<section class="page" id="hire" role="tabpanel" hidden>
+  <div class="head"><div class="sb">四</div><h2>招募批次與最晚到位</h2></div>
+  <p class="lead">每一職務：條件與授權 → 招募來源 → 履歷篩選 → 結構化面談 → 薪酬核定 → 合約報到 → 職前訓練 → 試用回顧。委外工作仍由內部職能管理履約。</p>
+  <div class="twrap"><table>
+    <thead><tr><th>批次</th><th>職務</th><th>建議完成時點</th><th>依賴</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">第一批</td><td>總經理、副總兼領隊、行政人資／總務、財務會計、法務合約、保險風險、聯盟賽務、場館工程、主場技術主管</td><td>條件 1 月完成；1–3 月面談；3–4 月核定報到</td><td>公司、聯盟、場館、保險及採購需有內部窗口</td></tr>
+      <tr><td class="nm">第二批</td><td>總教練、助理教練、球員發展、體能、防護、情蒐數據影像、隊務／裝備、行銷、公關、商務、票務、商品電商、比賽日營運</td><td>1–3 月建立條件；3–6 月招募核定；6–7 月報到</td><td>選秀接洽、主場建置、品牌招商、售票與商品準備</td></tr>
+      <tr><td class="nm">第三批</td><td>本土／外籍球員、翻譯；啦啦隊營運經紀、行政、舞蹈製作、授權商務、社群、周邊電商、啦啦隊員</td><td>3–8 月分批招募與簽約</td><td>球員依聯盟選秀／註冊規程；啦啦隊依董事長核定方案</td></tr>
+      <tr><td class="nm">賽事委外</td><td>記錄台、裁判／場控窗口、醫護救護、保全、驗票、播報、清潔、飲水冰品、擦地、餐飲、轉播技術、場館人員</td><td>4–6 月規格詢價；7–8 月簽約排班；9 月演練驗收</td><td>由育樂公司賽務／主場營運職能管理履約</td></tr>
+    </tbody></table></div>
+  <span class="pill">4.1　組織建議人數（光聚育樂／光聚娛樂）</span>
+  <div class="two">
+    <div class="card"><h3>球隊競技　約 14–20 人</h3><ul><li>總教練 1、助理教練 3、球員發展 1、體能 2、防護 2</li><li>情蒐／數據影像 2、球隊經理 1–2、裝備 1–2、翻譯 1–2</li><li>副總兼領隊兼競技主管職能，第一年不另設 GM</li></ul></div>
+    <div class="card"><h3>營運後勤　約 19–25 人</h3><ul><li>總經理、副總兼領隊、行政人資 2、財務 1–2、法務 1、保險（可兼任）</li><li>聯盟賽務 2、場館工程 1–2、主場技術 1–2、比賽日營運 1–2</li><li>商務 2–3、行銷 2–3、公關 1–2、票務 2、商品電商 1</li></ul></div>
+    <div class="card"><h3>啦啦隊與娛樂內容　約 6–8 人</h3><ul><li>營運主管／經紀 1、團隊行政 1、舞蹈演出 1–2</li><li>授權商務 1–2、社群內容 1、周邊電商 1</li><li>啦啦隊員依小型／中型／大型方案擇一核定</li></ul></div>
+  </div>
+</section>
+
+<style data-own>
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.dgrid .card{border-left-color:var(--green)}
+.dgrid .card p{color:var(--ink2);font-size:14px;margin:0 0 12px}
+.dgrid .row2{display:flex;flex-wrap:wrap;gap:8px}
+textarea.in{width:100%;min-height:140px;font:13px/1.5 ui-monospace,monospace;margin-bottom:10px}
+.log{list-style:none;margin:0;padding:0;font-size:14px}
+.log li{padding:8px 0;border-top:1.5px solid var(--line);display:flex;gap:10px}
+.log time{font:600 13px var(--num);color:var(--ink2);flex:none;width:9.5em}
+.log b{color:var(--orange);flex:none}
+.msg{font-size:14px;font-weight:700;margin:8px 0 0;min-height:1.4em}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--pink)}
+</style>
+<section class="page" id="data" role="tabpanel" hidden>
+  <div class="head"><div class="sb">五</div><h2>資料管理</h2></div>
+  <p class="lead" id="mode-note">修改會自動儲存。</p>
+  <div class="dgrid">
+    <div class="card"><h3>匯出</h3><p>CSV 可用 Excel 開啟；JSON 可貼回這頁或另一份檔案還原全部資料。</p>
+      <div class="row2"><button class="btn" id="xcsv">下載 CSV</button><button class="btn ghost" id="xjson">複製 JSON</button></div><p class="msg" id="xmsg"></p></div>
+    <div class="card"><h3>匯入 JSON</h3><p>貼上先前複製的 JSON，會取代目前全部工作。</p>
+      <textarea class="in" id="ijson" aria-label="貼上 JSON" placeholder='{"tasks":[…]}'></textarea>
+      <div class="row2"><button class="btn" id="iapply">套用匯入</button><button class="btn del" id="reset">還原為 12/19 原始排程</button></div><p class="msg" id="imsg"></p></div>
+  </div>
+  <span class="pill">5.1　最近修改紀錄</span>
+  <div class="card" style="border-left-color:var(--orange)"><ul class="log" id="log"></ul></div>
+</section>
+</main>
+
+<style data-own>
+#dlg{position:fixed;inset:0;z-index:80;background:rgba(14,22,48,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 14px}
+#dlg.on{display:flex}
+.dbox{background:var(--cream);border:3px solid var(--navy);border-radius:22px;box-shadow:6px 6px 0 var(--orange);width:min(720px,100%);padding:22px 24px}
+.dbox h3{margin:0 0 4px;font-size:22px;font-weight:900}
+.dbox .sub{color:var(--ink2);font-size:14px;margin:0 0 14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 14px}
+.fg label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--ink2)}
+.fg .wide{grid-column:1/-1}
+.fg .in{width:100%;font-size:16px}
+.fg select[multiple]{min-height:150px}
+.ck{flex-direction:row!important;align-items:center;gap:8px!important;font-size:15px!important;color:var(--navy)!important}
+.ck input{width:22px;height:22px;accent-color:var(--orange)}
+.pgw{display:flex;gap:10px;align-items:center}.pgw input[type=range]{flex:1;accent-color:var(--orange)}
+.dact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.dact .sp{flex:1}
+.err{color:var(--pink);font-weight:700;font-size:14px;min-height:1.3em;margin:10px 0 0}
+.meta{font-size:13px;color:var(--ink2);margin-top:12px}
+</style>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <form class="dbox" id="dform" novalidate>
+    <h3 id="dt">編輯工作</h3>
+    <p class="sub" id="dsub"></p>
+    <div class="fg">
+      <label class="wide">工作名稱<input class="in" id="f-n" required></label>
+      <label>工作流<select class="in" id="f-g"></select></label>
+      <label>類型<select class="in" id="f-t"><option value="bar">工作</option><option value="ms">里程碑（單日）</option><option value="win">官方期間</option></select></label>
+      <label>開始日<input class="in" type="date" id="f-s"></label>
+      <label id="lab-e">結束日<input class="in" type="date" id="f-e"></label>
+      <label>狀態<select class="in" id="f-st"></select></label>
+      <label>進度<span class="pgw"><input type="range" id="f-pgr" min="0" max="100" step="5"><input class="in p" type="number" id="f-pg" min="0" max="100"></span></label>
+      <label>主責<input class="in" id="f-o"></label>
+      <label>交付成果<input class="in" id="f-dl"></label>
+      <label>成本表編號<input class="in" id="f-cost" placeholder="例：2.7、4.14–4.23"></label>
+      <label class="ck"><input type="checkbox" id="f-c">列為關鍵路徑</label>
+      <label class="wide">前置工作（可多選；Ctrl／⌘ 點選）<select class="in" id="f-dep" multiple></select></label>
+      <label class="wide">備註／更新說明<textarea class="in" id="f-note" rows="3"></textarea></label>
+    </div>
+    <p class="err" id="ferr"></p>
+    <div class="dact">
+      <button type="submit" class="btn">儲存</button>
+      <button type="button" class="btn ghost" id="dcancel">取消</button>
+      <span class="sp"></span>
+      <button type="button" class="btn del" id="ddel">刪除這項</button>
+    </div>
+    <p class="meta" id="dmeta"></p>
+  </form>
+</div>
+
+<style data-own>
+footer{background:#14213D;color:#C9D2EC;text-align:center;padding:28px 24px;font-size:13px}
+footer b{color:#fff;font-size:16px;display:block;margin-bottom:6px}
+footer p{max-width:72ch;margin:4px auto}
+footer a{color:#FFC93C}
+</style>
+<footer>
+  <b>光聚雷霆隊｜成軍進度甘特圖</b>
+  <p>資料來源：〈光聚雷霆成軍週進度表 1219〉、〈光聚雷霆隊成軍組織架構與工作職掌建議 1219〉。官方依據：<a href="https://pleagueofficial.com/download/PLG_Rulebook_2026_1016.pdf">PLG 2026 賽務規章</a>、<a href="https://law.sports.gov.tw/LawContent.aspx?id=FL098982">運動部專戶實施辦法</a>、<a href="https://www.gov.tw/News_Content_2_343201">公司變更登記申辦說明</a>。</p>
+  <p>本表不是主管機關核准或聯盟保證時程；聯盟、主管機關與場館書面回覆後請更新。｜內部資料，請勿對外轉寄｜</p>
+</footer>
+
+<script type="application/json" id="state" data-own>null</script>
+<script data-own>
+{
+// ---------- capture template before rendering (used to save the page with new data) ----------
+const TEMPLATE=document.documentElement.cloneNode(true);
+
+// ---------- seed (12/19 plan) ----------
+const G=[['A','PLG 加盟與聯盟','P0'],['B','公司變更','P0'],['C','運動部專戶','P0'],['D','主場場館與工程','P1'],['E','組織招募','P1'],['F','競技建隊與醫療','P1'],['H','隊務、外籍、住宿與裝備','P1'],['M','品牌行銷與公關','P2'],['S','商務、票務與商品','P2'],['J','啦啦隊（光聚娛樂）','P2'],['K','賽務、比賽日營運與演練','P2'],['L','行政、財務與保險','P1'],['Z','董事長檢查點','決策']];
+const T=[
+ ['a1','A','整理 PLG 洽談紀錄、問題與窗口','12/21','12/27','副總兼領隊','PLG 問題表',{c:1}],
+ ['a2','A','書面詢問加盟清單、審查步驟、主場規格','12/28','1/10','副總兼領隊、法務','書面詢問紀錄',{c:1,dep:['a1']}],
+ ['a3','A','董事長觀賽籌備：保密、接待、拍攝、媒體界線','1/1','1/26','副總兼領隊、公關','觀賽議程及保密確認、會談問題'],
+ ['a4','A','1/27 董事長赴 PLG 觀賽','1/27','1/27','董事長、副總兼領隊、公關','觀賽紀錄、聯盟新資訊與待辦',{t:'ms',dep:['a3']}],
+ ['a5','A','PLG 確認公司變更是否為送件前置','1/25','1/31','副總兼領隊、法務','PLG 回覆與待辦',{c:1,dep:['a2']}],
+ ['a6','A','PLG 送件完整性與審查節點；送件／缺件表','3/8','3/31','副總兼領隊','PLG 文件包',{c:1,dep:['a5']}],
+ ['a7','A','依 PLG 最新清單送件或補件','4/1','4/30','副總兼領隊、法務','PLG 收件／補件',{c:1,dep:['a6']}],
+ ['a8','A','追蹤審查、取得 PLG 審查節點','5/1','6/30','副總兼領隊','PLG 進度',{c:1,dep:['a7']}],
+ ['a9','A','確認加盟狀態與後續程序；未定事項升級','7/1','7/7','副總兼領隊、法務','聯盟狀態',{c:1,dep:['a8']}],
+ ['a10','A','聯盟指定人員名單與文件定稿','8/1','8/31','副總兼領隊、賽務、人資、法務','聯盟名單、缺件表',{c:1,dep:['a9'],cost:'2.1',note:'代表人、總經理、領隊、教練團、球員、防護、行銷、賽務'}],
+ ['a11','A','指定人員名單提交期限（開季前一個月）','9/24','9/24','副總兼領隊','名單送聯盟',{t:'ms',c:1,dep:['a10'],note:'依 PLG 規章推算，實際日期以聯盟公告為準'}],
+ ['a12','A','聯盟規章教育、隊職員聯絡樹','9/1','9/7','副總兼領隊','聯盟資料確認'],
+ ['a13','A','最終聯盟名單、球員登錄、主場規章核對','10/1','10/7','副總、賽務、教練、隊務','最終聯盟文件及球隊清單',{c:1,dep:['a11']}],
+
+ ['b1','B','盤點兩公司登記／章程／營業項目','12/21','12/27','法務、財務、人資','公司盤點表',{c:1}],
+ ['b2','B','名稱／營業項目預查','12/28','1/3','法務財務','公司變更流程',{c:1,dep:['b1']}],
+ ['b3','B','公司變更決議初稿與文件','1/1','1/17','法務','變更文件',{c:1,dep:['b2']}],
+ ['b4','B','送出公司變更文件','1/18','1/24','法務、財務','公司送件證明',{c:1,dep:['b3'],cost:'2.7'}],
+ ['b5','B','變更補件追蹤（參考約 12 日；春節暫停）','1/25','3/14','法務','公司狀態',{dep:['b4']}],
+ ['b6','B','變更後銀行、稅籍、授權資料更新','3/22','3/31','法務財務','公司資料清單',{dep:['b5'],cost:'2.10'}],
+ ['b7','B','法務核查公司資料','4/1','4/7','法務','核查紀錄'],
+
+ ['c1','C','確認受贈資格與申請主體','12/28','1/10','財務、法務','資格確認紀錄',{c:1}],
+ ['c2','C','2 月申請文件草稿','1/18','1/31','財務、法務','專戶申請包',{c:1,dep:['c1']}],
+ ['c3','C','第二次受理窗口','2/1','2/28','運動部','—',{t:'win'}],
+ ['c4','C','送件（內部目標 2/3 前）','2/3','2/3','財務、法務','運動部收件證明',{t:'ms',c:1,dep:['c2']}],
+ ['c5','C','春節後補件；2/28 前確認或改走 6 月','2/11','2/28','財務法務','申請狀態'],
+ ['c6','C','第二次審查公告期','3/1','4/30','運動部','—',{t:'win'}],
+ ['c7','C','審查補件（3 月、4 月）','3/15','4/14','財務、法務','補件／審查結果'],
+ ['c8','C','第三次受理窗口（未於 2 月送件或需重申）','6/1','6/15','財務、法務','申請收件',{t:'win',note:'備案路徑'}],
+ ['c9','C','第三次審查公告期','6/16','7/15','運動部','—',{t:'win'}],
+
+ ['d1','D','場館窗口聯繫','12/28','1/10','場館管理','場館聯絡清單'],
+ ['d2','D','場館現勘安排與第一輪現勘','1/11','1/31','場館管理','現勘紀錄',{dep:['d1']}],
+ ['d3','D','確認場館檔期、設備資料','2/11','2/14','場館','場館回覆進度表'],
+ ['d4','D','第二輪會談、地方合作文件','3/15','3/21','場館','場館紀錄'],
+ ['d5','D','書面服務／設備責任清單；許可、消防、交通、音樂授權流程先確認','4/1','4/30','副總、場館工程、賽務、法務','責任清單',{cost:'7.1–7.13'}],
+ ['d6','D','主場現勘：網路、媒體區、轉播、醫療、更衣室','4/8','4/14','場館技術、賽務','現勘報告'],
+ ['d7','D','主場首選／備選比較、設備責任表','5/1','5/7','場館、賽務','主場決策資料',{c:1,dep:['d6']}],
+ ['d8','D','檔期場租條款、更衣室設計、施工許可、工程報價','5/8','6/15','場館工程、法務、財務、競技','條款與驗收計畫',{c:1,dep:['d7'],cost:'6.12、6.14、7.1–7.13、8.2、8.7',note:'未經董事長核定不得先承諾不可退費用'}],
+ ['d9','D','場館設備、地方文件、檔期確認；核定主場優先方案','6/8','6/21','場館','主場責任表',{c:1,dep:['d8']}],
+ ['d10','D','場館合約、更衣室工程安排','7/22','7/31','場館','場館合約',{c:1,dep:['d9','z3']}],
+ ['d11','D','更衣室工程、技術設備與三方供應商現場測試','8/1','9/15','場館工程、主場技術','測試紀錄',{dep:['d10'],cost:'8.2、8.7、6.10–6.12'}],
+ ['d12','D','場館第一輪技術測試','8/22','8/31','場館技術','測試報告'],
+ ['d13','D','最後主場測試','10/8','10/14','比賽日營運、場館、技術','驗收紀錄',{c:1}],
+ ['d14','D','場館交付、人員報到','10/22','10/23','場館、比賽日主管','場館交付',{c:1}],
+
+ ['e1','E','拆解組織職務、責任人、招募優先序','12/21','12/27','總經理、人資','專案追蹤表'],
+ ['e2','E','職務說明書、面談評分表、完整招募／委外清單','1/1','1/24','總經理、人資、各部門主管','招募工具',{dep:['e1'],cost:'2.3–2.12、3.5–3.8'}],
+ ['e3','E','總教練招募：推薦名單、篩選、面談、終面','1/11','2/3','副總兼領隊、人資','總教練推薦',{c:1}],
+ ['e4','E','第一批核心營運主管招募面談','1/11','3/31','總經理、人資','核心候選名單',{c:1,note:'總經理、副總、行政、財務、法務、保險、賽務、場館、技術'}],
+ ['e5','E','核心主管核定、合約與報到計畫','2/11','2/21','人資、法務','合約及報到表'],
+ ['e6','E','核心主管報到、部門啟動','3/1','3/7','總經理','部門啟動會',{c:1,dep:['e4']}],
+ ['e7','E','第二批職缺發布與招募核定','2/22','6/30','人資、各部門主管','面試進度、聘任推薦',{note:'助理教練、防護、體能、隊務、行銷、商務、票務、商品、比賽日營運'}],
+ ['e8','E','核定首批營運團隊','4/22','4/30','董事長、總經理','首批聘任'],
+ ['e9','E','第二批報到','6/1','7/31','人資','報到表',{dep:['e7']}],
+ ['e10','E','賽事委外人力：規格與詢價','4/1','6/30','賽務、比賽日營運','需求規格、報價'],
+ ['e11','E','賽事委外人力：簽約排班','7/1','8/31','賽務、比賽日營運','合約、班表',{dep:['e10']}],
+ ['e12','E','補招未到位職務、廠商內部窗口確認','8/1','8/7','人資','缺額清單'],
+
+ ['f1','F','教練／球員職缺條件','1/4','1/10','副總兼領隊、總教練','職務條件表'],
+ ['f2','F','選秀／球員評估標準；醫療機構初談','3/15','3/21','總教練、防護','球員評估表、醫療合作草案'],
+ ['f3','F','試訓、球探、季前營規劃；醫院與體能場館洽談','4/15','4/21','總教練、分析、防護、體能','訓練與招募計畫',{cost:'4.1–4.2'}],
+ ['f4','F','球員推薦、經紀接洽；合約範本','5/8','5/14','競技、法務','球員名單、合約範本'],
+ ['f5','F','試訓與洽談排程；候選名單、經紀契約查核','6/1','6/21','副總、總教練、法務','球員評估順位'],
+ ['f6','F','選秀、試訓、經紀洽談、球員／教練簽約','6/22','8/7','副總兼領隊、總教練、法務、人資','合約進度、薪資名冊',{c:1,dep:['f5','a9'],cost:'3.1–3.8、3.10–3.16',note:'依聯盟當季流程與加盟核准狀態'}],
+ ['f7','F','體檢、健康篩檢、復健與營養合作；傷病流程','6/15','8/31','防護、合作醫療機構','健康流程、醫療建檔',{cost:'4.10–4.12'}],
+ ['f8','F','球員教練報到、體檢，季前訓練啟動','8/8','8/14','總教練、體能、防護、隊務','訓練表',{c:1,dep:['f6']}],
+ ['f9','F','季前訓練、熱身賽、負荷與復健追蹤','8/15','10/21','競技、防護、體能','訓練紀錄',{dep:['f8']}],
+
+ ['h1','H','住房方案、租期、接駁詢價；客場住宿交通模型','5/1','6/30','球隊經理、行政總務、財務','住宿需求',{cost:'4.3–4.7、4.26–4.27'}],
+ ['h2','H','球衣供應商決選、規格、打樣與尺寸','5/15','7/15','裝備管理、行銷、商務','球衣核准樣',{cost:'4.14–4.23'}],
+ ['h3','H','制服、裝備、場館採購下單核准','6/30','6/30','董事長','採購授權',{t:'ms',dep:['h2']}],
+ ['h4','H','外籍工作許可、簽證、居留、翻譯、機票、接機','6/22','8/7','球隊經理、法務、人資','外籍辦理表',{dep:['f5'],cost:'3.11–3.12、4.9'}],
+ ['h5','H','裝備核定採購：冬夏球衣、球鞋、球、訓練服、洗滌','7/15','7/21','裝備','裝備採購表',{dep:['h3']}],
+ ['h6','H','裝備到貨、尺寸配發、送洗修補、球員席用品測試','8/1','9/15','裝備、行政','裝備配發表',{dep:['h5'],cost:'4.14–4.25'}],
+ ['h7','H','客場演練：交通、住宿、裝備、報到','9/15','9/21','隊務','客場演練紀錄'],
+
+ ['m1','M','春酒發布準備：兩種加盟狀態口徑、Q&A、媒體包','1/4','2/28','公關、董事長','春酒核准稿',{note:'加盟未核准時只宣布籌備，不稱已加盟'}],
+ ['m2','M','春酒宣布集團投入職籃','3/1','3/1','董事長、公關','對外稿及媒體紀錄',{t:'ms',dep:['m1']}],
+ ['m3','M','品牌識別、隊徽商標、網站網域、照片影片需求','3/1','3/31','行銷、公關、法務','品牌與網站製作排程',{cost:'8.1、8.5、8.6、5.15'}],
+ ['m4','M','社群、影音、投放、主題日、社區校園規劃','5/15','5/21','行銷、公關','年度內容日曆',{cost:'5.1–5.5'}],
+ ['m5','M','開季內容、社群與媒體日準備','8/22','8/31','行銷','宣傳排程'],
+ ['m6','M','媒體日、售票公告、贊助權益交付','9/22','9/30','行銷、公關、商務、票務','開季發布包'],
+ ['m7','M','媒體及突發事件應對完成','10/8','10/14','公關','聯絡樹'],
+
+ ['s1','S','商務贊助權益框架','2/15','2/21','商務','權益清單'],
+ ['s2','S','保險、醫療、票務金流、商品物流、直播與賽日人力詢價','4/1','4/30','採購窗口、商務、賽務','詢價單'],
+ ['s3','S','方案比較：票務平台、商品、數位媒體、招商代理','4/15','5/31','總經理、商務、財務、法務','合約範圍與責任分界表',{cost:'5.1–5.15'}],
+ ['s4','S','票種票價、金流退款；贊助權益與履約；商品首批','5/1','6/30','票務、商務、財務、商品','招商包、票務流程',{cost:'5.4、5.6、5.8–5.14'}],
+ ['s5','S','商品授權樣品、倉儲、電商上架、出貨流程','6/15','8/31','商品電商','商品上架',{cost:'5.10'}],
+ ['s6','S','贊助履約確認','7/22','7/31','商務','贊助履約表'],
+ ['s7','S','售票系統、金流退款、贊助成果、商品出貨驗收','8/1','9/30','行銷、商務、票務、財務','售票測試、整改清單'],
+
+ ['j1','J','確認啦啦隊規模與招募方式','4/22','4/30','娛樂公司主管','啦啦隊方案',{cost:'9.1–9.3',note:'小型／中型／大型三案擇一'}],
+ ['j2','J','招募經紀、編舞、團員；商品權利分界','5/22','5/31','娛樂公司、人資、法務','啦啦隊候選、授權界線',{dep:['j1']}],
+ ['j3','J','核定規模、成員合約、經紀編舞造型、肖像授權','6/15','8/21','娛樂公司','成員合約'],
+ ['j4','J','啦啦隊選拔、合約、排練與演出安排','8/22','9/21','娛樂公司','團員名單',{dep:['j3']}],
+
+ ['k1','K','逐場服務責任矩陣（聯盟／場館／球團）','7/1','8/31','聯盟賽務、主場技術、比賽日營運','服務責任矩陣',{cost:'6.1–6.12、6.15'}],
+ ['k2','K','保全、清潔、救護、播報、餐食、驗票、直播服務範圍','7/22','7/31','場館、比賽日營運、技術','供應商矩陣'],
+ ['k3','K','工作人力表、活動許可、消防、警察、交通、音樂授權','7/1','9/15','比賽日營運、法務、人資','許可文件、班表',{cost:'5.11、6.13–6.14'}],
+ ['k4','K','網路、記錄台、計分、直播、媒體區、備援測試','9/8','9/14','技術、賽務','技術紀錄'],
+ ['k5','K','完整主場演練（搭設至散場、醫療突發）','9/15','9/21','比賽日主管','演練紀錄、問題責任人',{c:1,dep:['d11','e11','f8']}],
+ ['k6','K','關閉高風險缺失、延賽退款等情境測試','9/22','10/14','總經理、賽務、比賽日營運','整改清單',{dep:['k5'],cost:'3.14、3.16、6.16、8.4'}],
+ ['k7','K','全員簡報、最後演練','10/15','10/21','總經理、各部門主管','開季簽核表',{c:1,dep:['k6']}],
+ ['k8','K','開季首戰','10/24','10/24','比賽日主管、副總、總教練、球隊經理','首場賽事與賽後檢討',{t:'ms',c:1,dep:['z6','d14']}],
+
+ ['l1','L','工作與採購追蹤表；後台費、銀行、薪轉、會計稅務盤點','12/21','12/31','副總、總經理、人資、財務、法務','追蹤表',{cost:'2.1–2.10、2.12、8.3'}],
+ ['l2','L','春節：不排送件、面試、決選、董事會','2/4','2/10','全體','—',{t:'win'}],
+ ['l3','L','雇主成本、薪轉、員工／球員／公共責任保險','6/15','8/31','人資、財務、保險風險','保單生效',{cost:'2.6、2.10–2.12、3.13'}],
+ ['l4','L','薪轉、銀行、保險及採購流程完成','8/15','8/21','行政、財務','行政作業清單'],
+ ['l5','L','開季後月度核對：薪資、請款、贊助履約、扣繳','10/22','10/31','總經理、財務','月結報告'],
+
+ ['z1','Z','2 月底：春酒用語、公司變更、核心主管、專戶申請','2/28','2/28','董事長','未送件即準備 6 月窗口；春酒只宣布籌備',{t:'ms',c:1}],
+ ['z2','Z','4 月底：PLG 審查、政府申請、場館候選、核心人力','4/30','4/30','董事長','要求聯盟正式進度回覆；場館保留首選及備選',{t:'ms',c:1}],
+ ['z3','Z','6 月底：開季可行性檢查','6/30','6/30','董事長、總經理、副總','設定最後決策日；限制不可逆承諾；必要時調整目標賽季',{t:'ms',c:1,dep:['a8','d9']}],
+ ['z4','Z','8 月底：可否進入演練','8/31','8/31','董事長','未到位職缺以短期／外包補位，重大缺項升級總經理',{t:'ms',c:1}],
+ ['z5','Z','9 月底：演練缺失是否關閉','9/30','9/30','董事長','重大缺失設改善期限與替代方案',{t:'ms',c:1}],
+ ['z6','Z','10/21：最終開季門檻','10/21','10/21','董事長','影響參賽、安全、場館者由董事長決策替代方案',{t:'ms',c:1,dep:['k7','a13']}]
+];
+const CPX={z1:'未能於 2 月送專戶，立即準備 6 月窗口；春酒只宣布籌備，不稱已加盟',z2:'未收到審查節點即要求正式進度回覆並評估影響；場館保留首選及備選',z3:'設定最後決策日；限制不可逆承諾；必要時調整人力到位順序或目標賽季',z4:'未到位職缺用合格短期／外包補位，保留內部負責人；重大缺項升級總經理',z5:'重大安全、醫療、註冊或轉播缺失設改善期限與替代方案，未完成提報董事長',z6:'影響參賽資格、安全或場館可用性的問題，由董事長決策是否採替代方案'};
+const ST=[['todo','未開始'],['doing','進行中'],['done','已完成'],['late','延誤'],['hold','暫停']];
+const STN=Object.fromEntries(ST);
+const OPEN=new Date(2027,9,24);
+
+// ---------- helpers ----------
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const P=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const md=s=>{const[m,d]=s.split('/').map(Number);return iso(new Date(m===12?2026:2027,m-1,d))};
+const fmt=s=>{const d=P(s);return `${d.getMonth()+1}/${d.getDate()}`};
+const DAY=864e5,now=new Date(),TODAY=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const gName=Object.fromEntries(G.map(g=>[g[0],g[1]]));
+const seed=()=>({v:1,rev:0,updated:'',log:[],tasks:T.map(([id,g,n,s,e,o,dl,x={}])=>({id,g,n,s:md(s),e:md(e),o,dl,t:x.t||'bar',c:!!x.c,dep:x.dep||[],cost:x.cost||'',note:x.note||'',st:'todo',pg:0}))});
+const valid=d=>d&&Array.isArray(d.tasks)&&d.tasks.every(t=>t&&t.id&&t.n&&/^\d{4}-\d\d-\d\d$/.test(t.s)&&/^\d{4}-\d\d-\d\d$/.test(t.e));
+
+// ---------- state ----------
+let D=null;
+try{const emb=JSON.parse($('state').textContent);if(valid(emb))D=emb}catch(_){}
+if(!D)D=seed();
+const LS='gj-gantt-data-v1',UI='gj-gantt-ui-v1';
+const standalone=!window.claude?.use;
+if(standalone){try{const l=JSON.parse(localStorage.getItem(LS));if(valid(l)&&(l.rev||0)>=(D.rev||0))D=l}catch(_){}}
+const byId=()=>Object.fromEntries(D.tasks.map(t=>[t.id,t]));
+const isLate=t=>t.st==='late'||(t.t!=='win'&&t.st!=='done'&&t.st!=='hold'&&P(t.e)<TODAY);
+
+// ---------- persistence ----------
+let art=null,mode=standalone?'local':'wait',pending=false,timer=null;
+const saveEl=$('save');
+function setSave(txt,cls){saveEl.textContent=txt;saveEl.className='save '+(cls||'')}
+function modeNote(){
+  const n={local:'目前以單機檔案開啟：修改存在這台裝置的瀏覽器裡，下次打開還在，其他人看不到。要給別人看，請下載 CSV 或複製 JSON 一起傳送。',
+    shared:'修改會自動存成這個頁面的新版本，所有能開這個連結的人都看到同一份。儲存後頁面會自動重新整理。',
+    ro:'你沒有這個頁面的編輯權限，修改只留在這台裝置的瀏覽器裡。',wait:'正在連線儲存功能…'}[mode];
+  $('mode-note').textContent=n;
+}
+function idle(){setSave({local:'已存在本機',shared:'已同步儲存',ro:'唯讀（只存本機）',wait:'連線中…'}[mode],mode==='shared'||mode==='local'?'ok':mode==='ro'?'warn':'')}
+function buildDoc(){
+  const t=TEMPLATE.cloneNode(true);
+  t.removeAttribute('data-theme');t.removeAttribute('style');t.removeAttribute('class');
+  t.querySelectorAll('head > :not([data-own]), body script:not([data-own])').forEach(n=>n.remove());
+  t.querySelector('#state').textContent=JSON.stringify(D).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n'+t.outerHTML;
+}
+function persist(){
+  D.rev=(D.rev||0)+1;D.updated=new Date().toISOString();
+  try{localStorage.setItem(LS,JSON.stringify(D))}catch(_){}
+  if(mode==='shared'||mode==='wait'){pending=true;setSave('儲存中…','busy');clearTimeout(timer);timer=setTimeout(flush,1200)}
+  else idle();
+}
+async function flush(){
+  if(!pending||mode!=='shared')return;
+  pending=false;setSave('儲存中…','busy');
+  try{await art.publish(buildDoc());setSave('已同步儲存','ok')}
+  catch(e){const c=String(e?.code||e?.message||e);
+    if(/not_granted|not_writer/.test(c)){mode='ro';idle();modeNote()}
+    else if(/conflict/.test(c)){setSave('別人剛更新，已載入最新版','warn')}
+    else{setSave('儲存失敗，已暫存本機','warn')}}
+}
+if(!standalone){
+  window.claude.use('artifact').then(a=>{art=a;mode=a?'shared':'local';modeNote();if(pending&&a)flush();else idle()}).catch(()=>{mode='local';modeNote();idle()});
+}
+modeNote();idle();
+function logIt(a,n){D.log=[{t:new Date().toISOString(),a,n},...(D.log||[])].slice(0,40)}
+
+// ---------- UI state ----------
+let U={tab:'gantt',off:[],crit:false,open:false,dep:false};
+try{Object.assign(U,JSON.parse(localStorage.getItem(UI))||{})}catch(_){}
+const h0=location.hash.slice(1);if(['gantt','list','checks','hire','data'].includes(h0))U.tab=h0;
+const saveUI=()=>{try{localStorage.setItem(UI,JSON.stringify(U))}catch(_){}};
+
+// ---------- hero ----------
+function hero(){
+  const ts=D.tasks.filter(t=>t.t!=='win');
+  const w=t=>Math.max(1,(P(t.e)-P(t.s))/DAY+1);
+  const tot=ts.reduce((s,t)=>s+w(t),0)||1,done=ts.reduce((s,t)=>s+w(t)*(t.st==='done'?100:(+t.pg||0))/100,0);
+  $('h-days').textContent=Math.max(0,Math.round((OPEN-TODAY)/DAY));
+  $('h-pg').textContent=Math.round(done/tot*100)+'%';
+  $('b-doing').textContent=ts.filter(t=>t.st==='doing').length;
+  $('b-late').textContent=ts.filter(isLate).length;
+  $('b-done').textContent=ts.filter(t=>t.st==='done').length;
+  $('b-total').textContent=`共 ${ts.length} 項`;
+  const nx=D.tasks.filter(t=>t.g==='Z'&&P(t.s)>=TODAY).sort((a,b)=>P(a.s)-P(b.s))[0];
+  $('b-next').innerHTML=nx?`${Math.round((P(nx.s)-TODAY)/DAY)}<small>天</small>`:'—';
+  $('b-nextn').textContent=nx?`${fmt(nx.s)}｜${nx.n.split('：')[0]}`:'無';
+}
+
+// ---------- gantt ----------
+let S0,S1,SPAN;
+const pct=d=>(d-S0)/DAY/SPAN*100;
+function range(){
+  const ds=D.tasks.flatMap(t=>[P(t.s),P(t.e)]).concat([TODAY,OPEN]);
+  let a=new Date(Math.min(...ds)),b=new Date(Math.max(...ds));
+  a=new Date(a.getFullYear(),a.getMonth(),a.getDate()-((a.getDay()+6)%7)-7);
+  b=new Date(b.getFullYear(),b.getMonth(),b.getDate()+14);
+  S0=a;S1=b;SPAN=(b-a)/DAY;
+  $('grid').style.minWidth=Math.max(1100,Math.round(SPAN/7*34)+260)+'px';
+}
+function gantt(){
+  range();
+  const vl=[];let weeks='',months='';
+  for(let d=new Date(S0);d<S1;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7)){weeks+=`<div class="w" style="left:${pct(d)}%">${d.getDate()}</div>`;vl.push(`<div class="vl" style="left:${pct(d)}%"></div>`)}
+  for(let d=new Date(S0.getFullYear(),S0.getMonth()+1,1);d<S1;d=new Date(d.getFullYear(),d.getMonth()+1,1)){
+    months+=`<div class="m" style="left:${pct(d)}%">${d.getMonth()===0?d.getFullYear()+'/1':(d.getMonth()+1)+'月'}</div>`;vl.push(`<div class="vl mo" style="left:${pct(d)}%"></div>`)}
+  const hs=new Date(2027,1,4),he=new Date(2027,1,11);
+  const bg=vl.join('')+`<div class="band" style="left:${pct(hs)}%;width:${pct(he)-pct(hs)}%"></div>`;
+  const inR=TODAY>=S0&&TODAY<S1,tl=inR?`<div class="today" style="left:${pct(TODAY)}%"></div>`:'';
+  let h=`<div class="thead"><div class="row"><div class="lab">${S0.getFullYear()}/${S0.getMonth()+1} 起</div><div class="trk">${months}</div></div><div class="row"><div class="lab">週起日（週一）</div><div class="trk">${weeks}${inR?`<div class="today" style="left:${pct(TODAY)}%"><span>今天 ${TODAY.getMonth()+1}/${TODAY.getDate()}</span></div>`:''}</div></div></div><div id="rows" style="position:relative">`;
+  for(const [gid,gn,pr] of G){
+    const ts=D.tasks.filter(t=>t.g===gid).sort((a,b)=>P(a.s)-P(b.s)||P(a.e)-P(b.e));if(!ts.length)continue;
+    h+=`<div class="row gh" data-g="${gid}"><div class="lab">${esc(gn)} <small>${esc(pr)}</small></div><div class="trk">${bg}</div></div>`;
+    for(const t of ts){
+      const l=pct(P(t.s)),w=Math.max(pct(P(t.e))+100/SPAN-l,100/SPAN);
+      const late=isLate(t),cls=['b',t.c?'c':'',t.st==='done'?'done':late?'late':t.st==='hold'?'hold':'',t.t==='ms'?'ms':'',t.t==='win'?'win':''].join(' ');
+      const lab=t.t==='ms'?fmt(t.s):`${fmt(t.s)}–${fmt(t.e)}`;
+      const pg=t.st==='done'?100:(+t.pg||0);
+      const tx=t.t==='ms'?`<div class="t" style="left:calc(${l}% + 9px)">${esc(lab)}</div>`:`<div class="t" style="left:${l+w}%">${esc(lab)}${pg&&t.t!=='win'?`｜${pg}%`:''}</div>`;
+      const dc=late?'late':t.st;
+      h+=`<div class="row" data-g="${gid}" data-id="${esc(t.id)}"><button class="lab" data-id="${esc(t.id)}" title="${esc(t.n)}"><i class="dot ${dc}"></i><span>${esc(t.n)}</span></button><div class="trk">${bg}${tl}<button class="${cls}" data-id="${esc(t.id)}" style="left:${l}%;width:${w}%" aria-label="${esc(t.n+'，'+lab+'，'+STN[t.st])}">${t.t==='bar'?`<i style="width:${pg}%"></i>`:''}</button>${tx}</div></div>`;
+    }
+  }
+  $('grid').innerHTML=h+`<svg class="dep" id="svg"></svg></div>`;
+  filt();
+}
+function filt(){
+  const q=$('gq').value.trim().toLowerCase(),M=byId();
+  document.querySelectorAll('#rows .row[data-id]').forEach(r=>{
+    const t=M[r.dataset.id];let s=!U.off.includes(t.g);
+    if(U.crit&&!t.c)s=false;if(U.open&&t.st==='done')s=false;
+    if(q&&!`${t.n} ${t.o} ${t.dl} ${t.cost} ${t.note} ${gName[t.g]}`.toLowerCase().includes(q))s=false;
+    r.classList.toggle('hide',!s)});
+  document.querySelectorAll('#rows .gh').forEach(h=>h.classList.toggle('hide',![...document.querySelectorAll(`#rows .row[data-id][data-g="${h.dataset.g}"]`)].some(r=>!r.classList.contains('hide'))));
+  draw();
+}
+function draw(){
+  const svg=$('svg'),box=$('rows');if(!svg)return;
+  svg.setAttribute('width',box.clientWidth);svg.setAttribute('height',box.clientHeight);
+  if(!U.dep||U.tab!=='gantt'){svg.innerHTML='';return}
+  const R=box.getBoundingClientRect(),M=byId();let p='';
+  for(const t of D.tasks){
+    const tb=box.querySelector(`.b[data-id="${CSS.escape(t.id)}"]`);if(!tb||tb.closest('.row').classList.contains('hide'))continue;
+    for(const d of t.dep){
+      const fb=box.querySelector(`.b[data-id="${CSS.escape(d)}"]`);if(!fb||fb.closest('.row').classList.contains('hide'))continue;
+      const a=fb.getBoundingClientRect(),b=tb.getBoundingClientRect();
+      const x1=a.right-R.left,y1=a.top+a.height/2-R.top,x2=b.left-R.left,y2=b.top+b.height/2-R.top,mx=Math.max(x1+8,Math.min(x2-8,x1+14));
+      const c=t.c&&M[d]?.c;
+      p+=`<path d="M${x1} ${y1}H${mx}V${y2}H${x2-2}" fill="none" stroke="${c?'#FF6B00':'currentColor'}" stroke-width="1.6" opacity=".8" marker-end="url(#a${c?'c':'n'})"/>`;
+    }
+  }
+  svg.style.color=getComputedStyle(document.body).color;
+  svg.innerHTML=`<defs><marker id="ac" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#FF6B00"/></marker><marker id="an" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>`+p;
+}
+function chips(){
+  $('gchips').innerHTML=`<button class="chip" data-all aria-pressed="${!U.off.length}">全部工作流</button>`+G.map(([id,n])=>`<button class="chip" data-g="${id}" aria-pressed="${!U.off.includes(id)}">${esc(n)}</button>`).join('');
+  $('fCrit').setAttribute('aria-pressed',U.crit);$('fOpen').setAttribute('aria-pressed',U.open);$('fDep').setAttribute('aria-pressed',U.dep);
+}
+$('gchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if(b.hasAttribute('data-all'))U.off=U.off.length?[]:G.map(g=>g[0]);else{const g=b.dataset.g;U.off=U.off.includes(g)?U.off.filter(x=>x!==g):[...U.off,g]}
+  chips();filt();saveUI()});
+$('fCrit').onclick=()=>{U.crit=!U.crit;chips();filt();saveUI()};
+$('fOpen').onclick=()=>{U.open=!U.open;chips();filt();saveUI()};
+$('fDep').onclick=()=>{U.dep=!U.dep;chips();draw();saveUI()};
+$('gq').addEventListener('input',filt);
+$('fToday').onclick=()=>{const g=$('grid'),lw=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lw'));$('gs').scrollTo({left:Math.max(0,(g.clientWidth-lw)*pct(TODAY)/100-60),behavior:'smooth'})};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&(b.classList.contains('b')||b.classList.contains('lab')))openEd(b.dataset.id)});
+const ro=new ResizeObserver(draw);ro.observe($('grid'));
+
+// ---------- list ----------
+$('lg').innerHTML+=G.map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join('');
+$('ls').innerHTML+=ST.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')+'<option value="_late">延誤（含逾期）</option>';
+function list(){
+  const q=$('lq').value.trim().toLowerCase(),g=$('lg').value,s=$('ls').value;
+  const ts=D.tasks.filter(t=>(!g||t.g===g)&&(!s||(s==='_late'?isLate(t):t.st===s))&&(!q||`${t.n} ${t.o} ${t.dl} ${t.cost}`.toLowerCase().includes(q)));
+  let h='',last='';
+  for(const [gid,gn] of G){
+    const gs=ts.filter(t=>t.g===gid).sort((a,b)=>P(a.s)-P(b.s));if(!gs.length)continue;
+    h+=`<tr class="gr"><td colspan="7">${esc(gn)}（${gs.length}）</td></tr>`;
+    for(const t of gs){
+      const late=isLate(t);
+      h+=`<tr class="${late?'late':''} ${t.st==='done'?'done':''}" data-id="${esc(t.id)}"><td class="nm">${t.c?'🔶 ':''}${esc(t.n)}<small>${esc(t.dl)}</small></td>
+      <td><input class="in d" type="date" data-f="s" value="${esc(t.s)}" aria-label="開始日"></td>
+      <td><input class="in d" type="date" data-f="e" value="${esc(t.e)}" aria-label="結束日" ${t.t==='ms'?'disabled':''}></td>
+      <td><select class="in st" data-f="st" aria-label="狀態">${ST.map(([k,n])=>`<option value="${k}" ${t.st===k?'selected':''}>${n}</option>`).join('')}</select></td>
+      <td><input class="in p" type="number" min="0" max="100" step="5" data-f="pg" value="${+t.pg||0}" aria-label="進度"></td>
+      <td>${esc(t.o)}</td><td><button class="edit" data-ed="${esc(t.id)}" aria-label="編輯 ${esc(t.n)}">✎</button></td></tr>`;
+    }
+  }
+  $('lrows').innerHTML=h||'<tr><td colspan="7">沒有符合條件的工作。</td></tr>';
+  $('lcnt').textContent=`顯示 ${ts.length} 項／共 ${D.tasks.length} 項。🔶 為關鍵路徑；粉紅字為延誤或已過結束日未完成。`;
+}
+['lq','lg','ls'].forEach(i=>$(i).addEventListener('input',list));
+$('lrows').addEventListener('change',e=>{
+  const f=e.target.dataset.f;if(!f)return;const tr=e.target.closest('tr'),t=byId()[tr.dataset.id];if(!t)return;
+  let v=e.target.value;
+  if(f==='pg'){v=Math.max(0,Math.min(100,Math.round(+v||0)));t.pg=v;if(v===100)t.st='done';else if(v>0&&t.st==='todo')t.st='doing'}
+  else if(f==='st'){t.st=v;if(v==='done')t.pg=100}
+  else{if(!v)return list();t[f]=v;if(t.t==='ms')t.e=t.s;if(P(t.e)<P(t.s)){if(f==='s')t.e=t.s;else t.s=t.e}}
+  logIt('更新',t.n);persist();renderAll();
+});
+$('lrows').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)openEd(b.dataset.ed)});
+
+// ---------- checks ----------
+function checks(){
+  const z=D.tasks.filter(t=>t.g==='Z').sort((a,b)=>P(a.s)-P(b.s));
+  $('cps').innerHTML=z.map(t=>{const late=isLate(t),cls=t.st==='done'?'done':late?'late':t.st;
+    const [hd,...rest]=t.n.split('：');
+    return `<div class="cp"><div class="when">${esc(fmt(t.s))}</div><span class="tag ${cls}">${late&&t.st!=='late'?'已逾期':STN[t.st]}</span><h3>${esc(hd)}${rest.length?'：'+esc(rest.join('：')):''}</h3><p><b>若延誤：</b>${esc(t.dl||CPX[t.id]||'')}</p>${t.note?`<p><b>備註：</b>${esc(t.note)}</p>`:''}<button class="btn ghost" data-ed="${esc(t.id)}">更新狀態</button></div>`}).join('')||'<p>沒有檢查點。</p>';
+  $('cpath').innerHTML=['PLG 加盟與申請主體','兩家子公司變更','運動部專戶','主場條件與合約','核心主管到位','6 月底可行性檢查','球員簽約與註冊','8 月聯盟名單','9 月主場演練','10/21 開季門檻','10/24 開季'].map(s=>`<span>${s}</span>`).join('<em>→</em>');
+}
+$('cps').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)openEd(b.dataset.ed)});
+
+// ---------- data tab ----------
+function logView(){
+  $('log').innerHTML=(D.log||[]).map(l=>{const d=new Date(l.t);return `<li><time>${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}</time><b>${esc(l.a)}</b><span>${esc(l.n)}</span></li>`}).join('')||'<li>尚無修改。</li>';
+}
+function csv(){
+  const M=byId(),q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const head=['編號','工作流','工作','類型','開始','結束','狀態','進度%','關鍵路徑','主責','交付成果','前置工作','成本編號','備註'];
+  const rows=D.tasks.map(t=>[t.id,gName[t.g],t.n,{bar:'工作',ms:'里程碑',win:'官方期間'}[t.t],t.s,t.e,STN[t.st],t.pg,t.c?'是':'',t.o,t.dl,t.dep.map(d=>M[d]?.n||d).join('、'),t.cost,t.note]);
+  return '\ufeff'+[head,...rows].map(r=>r.map(q).join(',')).join('\r\n');
+}
+$('xcsv').onclick=async()=>{
+  const name=`光聚雷霆成軍進度_${iso(TODAY)}.csv`,data=csv(),m=$('xmsg');
+  try{
+    if(!standalone){const dl=await window.claude.use('downloads');if(!dl)throw 0;await dl.save({filename:name,data});m.textContent='已下載。';m.className='msg ok';return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);m.textContent='已下載。';m.className='msg ok';
+  }catch(_){m.textContent='這裡無法下載檔案，請改用「複製 JSON」。';m.className='msg bad'}
+};
+$('xjson').onclick=async()=>{const m=$('xmsg');try{await navigator.clipboard.writeText(JSON.stringify(D));m.textContent='已複製 JSON。';m.className='msg ok'}catch(_){$('ijson').value=JSON.stringify(D);m.textContent='無法直接複製，已放進右側欄位，請手動全選複製。';m.className='msg bad'}};
+$('iapply').onclick=()=>{const m=$('imsg');try{const d=JSON.parse($('ijson').value);if(!valid(d))throw 0;
+  d.tasks.forEach(t=>{t.dep=Array.isArray(t.dep)?t.dep:[];t.st=STN[t.st]?t.st:'todo';t.pg=+t.pg||0;t.t=['bar','ms','win'].includes(t.t)?t.t:'bar';t.g=gName[t.g]?t.g:'L'});
+  D.tasks=d.tasks;D.log=d.log||D.log;logIt('匯入',`${d.tasks.length} 項工作`);persist();renderAll();m.textContent='已套用匯入。';m.className='msg ok';$('ijson').value=''}
+  catch(_){m.textContent='JSON 格式不正確，沒有變更。';m.className='msg bad'}};
+let resetArm=0;
+$('reset').onclick=()=>{const b=$('reset'),m=$('imsg');
+  if(Date.now()-resetArm>4000){resetArm=Date.now();b.textContent='再按一次確定還原';return}
+  const log=D.log;D=Object.assign(seed(),{rev:D.rev,log});logIt('還原','12/19 原始排程');persist();renderAll();b.textContent='還原為 12/19 原始排程';m.textContent='已還原原始排程。';m.className='msg ok'};
+
+// ---------- editor ----------
+let ED=null,delArm=0;
+$('f-g').innerHTML=G.map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join('');
+$('f-st').innerHTML=ST.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+function openEd(id,draft){
+  const t=id?byId()[id]:null;
+  ED={id:t?t.id:null};
+  const v=draft||(t?{...t}:{n:'',g:$('lg').value||'A',t:'bar',s:iso(TODAY),e:iso(new Date(TODAY.getTime()+6*DAY)),st:'todo',pg:0,o:'',dl:'',cost:'',c:false,dep:[],note:''});
+  $('dt').textContent=t?'編輯工作':'新增工作';
+  $('dsub').textContent=t?`${gName[t.g]}｜${fmt(t.s)}${t.t==='ms'?'':'–'+fmt(t.e)}`:'填好名稱與日期即可儲存，其他欄位之後再補。';
+  $('f-n').value=v.n;$('f-g').value=v.g;$('f-t').value=v.t;$('f-s').value=v.s;$('f-e').value=v.e;$('f-st').value=v.st;
+  $('f-pg').value=$('f-pgr').value=+v.pg||0;$('f-o').value=v.o;$('f-dl').value=v.dl;$('f-cost').value=v.cost;$('f-c').checked=!!v.c;$('f-note').value=v.note;
+  $('f-dep').innerHTML=D.tasks.filter(x=>x.id!==ED.id).sort((a,b)=>P(a.s)-P(b.s)).map(x=>`<option value="${esc(x.id)}" ${v.dep.includes(x.id)?'selected':''}>${esc(fmt(x.s))}｜${esc(gName[x.g])}｜${esc(x.n)}</option>`).join('');
+  $('ddel').hidden=!t;$('ddel').textContent='刪除這項';delArm=0;$('ferr').textContent='';
+  const nxt=t?D.tasks.filter(x=>x.dep.includes(t.id)):[];
+  $('dmeta').textContent=nxt.length?`後續工作：${nxt.map(x=>x.n).join('、')}`:'';
+  msSync();$('dlg').classList.add('on');setTimeout(()=>$('f-n').focus(),30);
+}
+function closeEd(){$('dlg').classList.remove('on');ED=null}
+function msSync(){const ms=$('f-t').value==='ms';$('lab-e').hidden=ms}
+$('f-t').addEventListener('change',msSync);
+$('f-pgr').addEventListener('input',e=>$('f-pg').value=e.target.value);
+$('f-pg').addEventListener('input',e=>$('f-pgr').value=e.target.value);
+$('dcancel').onclick=closeEd;
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeEd()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ED)closeEd()});
+function formVals(){return{n:$('f-n').value.trim(),g:$('f-g').value,t:$('f-t').value,s:$('f-s').value,e:$('f-t').value==='ms'?$('f-s').value:$('f-e').value,st:$('f-st').value,pg:Math.max(0,Math.min(100,Math.round(+$('f-pg').value||0))),o:$('f-o').value.trim(),dl:$('f-dl').value.trim(),cost:$('f-cost').value.trim(),c:$('f-c').checked,dep:[...$('f-dep').selectedOptions].map(o=>o.value),note:$('f-note').value.trim()}}
+$('dform').addEventListener('submit',e=>{
+  e.preventDefault();const v=formVals();
+  if(!v.n)return $('ferr').textContent='請填工作名稱。';
+  if(!v.s||!v.e)return $('ferr').textContent='請填日期。';
+  if(P(v.e)<P(v.s))return $('ferr').textContent='結束日不能早於開始日。';
+  if(v.st==='done')v.pg=100;else if(v.pg===100)v.st='done';
+  if(ED.id){Object.assign(byId()[ED.id],v);logIt('更新',v.n)}
+  else{D.tasks.push({id:'n'+Date.now().toString(36),...v});logIt('新增',v.n)}
+  closeEd();persist();renderAll();
+});
+$('ddel').onclick=()=>{
+  if(Date.now()-delArm>4000){delArm=Date.now();$('ddel').textContent='再按一次確定刪除';return}
+  const t=byId()[ED.id];D.tasks=D.tasks.filter(x=>x.id!==ED.id);D.tasks.forEach(x=>x.dep=x.dep.filter(d=>d!==t.id));
+  logIt('刪除',t.n);closeEd();persist();renderAll();
+};
+$('add1').onclick=()=>openEd(null);$('add2').onclick=()=>openEd(null);
+
+// ---------- tabs ----------
+function tab(k,scroll,init){
+  U.tab=k;saveUI();
+  document.querySelectorAll('.tab[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));
+  document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==k);
+  if(!init&&history.replaceState)history.replaceState(null,'','#'+k);
+  draw();
+  if(scroll){const h=$('home');scrollTo({top:h.offsetTop+h.offsetHeight,behavior:'smooth'})}
+}
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab,true));
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(['gantt','list','checks','hire','data'].includes(k))tab(k)});
+
+function renderAll(){hero();gantt();list();checks();logView()}
+addEventListener('claude:export',e=>e.detail.setRows('#lrows',D.tasks.map(t=>({'工作流':gName[t.g],'工作':t.n,'開始':t.s,'結束':t.e,'狀態':STN[t.st],'進度%':t.pg,'關鍵路徑':t.c?'是':'','主責':t.o,'交付成果':t.dl,'成本編號':t.cost,'備註':t.note}))));
+
+// keep an open editor across page reloads
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({ed:ED?{id:ED.id,v:formVals()}:null}));
+chips();renderAll();tab(U.tab,false,true);
+const boot=d=>{if(d?.ed&&(!d.ed.id||byId()[d.ed.id]))openEd(d.ed.id,d.ed.v)};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
