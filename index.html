@@ -34,8 +34,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--cream);padding:7px 16px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:18px}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,107,0,0)}0%,100%{box-shadow:0 0 0 0 rgba(255,107,0,.55)}}
-.hero h1{font-size:clamp(32px,5.2vw,52px);font-weight:900;line-height:1.15;margin:0 0 16px;max-width:17em}
-.hero h1 em{font-style:normal;color:var(--orange)}
+.hero h1{font-size:clamp(22px,2.6vw,28px);font-weight:900;line-height:1.2;margin:0 0 6px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin:0 0 18px;border-top:4px solid var(--navy);border-bottom:4px solid var(--navy)}
+.bn{padding:6px 22px 16px 0}
+.bn.pg{padding-left:22px;border-left:4px solid var(--navy)}
+.bn .v{font:800 clamp(80px,15vw,176px)/.95 var(--num);color:var(--orange);font-variant-numeric:tabular-nums;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px;text-shadow:5px 5px 0 var(--navy)}
+.bn.pg .v{color:var(--yellow)}
+.bn .v small{font:900 clamp(26px,3.6vw,44px)/1 'Noto Sans TC',sans-serif;color:var(--navy);text-shadow:none}
+.bn .k{font-weight:900;font-size:clamp(15px,1.8vw,19px);margin-top:2px}
+.tr{height:14px;border-radius:999px;background:var(--peach);border:2.5px solid var(--navy);overflow:hidden;margin:10px 0 6px}
+.tr i{display:block;height:100%;width:0;background:var(--orange);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bn.pg .tr i{background:var(--yellow)}
+.bn .s{font-size:14px;color:var(--ink2);font-weight:500}
+.bn .s b{color:var(--pink)}.bn .s b.ok{color:var(--green)}
+@media(max-width:560px){.ball{display:none}.bn{padding-right:12px}.bn.pg{padding-left:12px}.bn .v{text-shadow:3px 3px 0 var(--navy)}}
 .hero p.sub{font-size:17px;color:var(--ink2);max-width:62ch;margin:0 0 22px;font-weight:500}
 .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:900px}
 .sc{background:#14213D;color:#fff;border-radius:16px;padding:14px 16px;border-bottom:5px solid var(--orange)}
@@ -43,14 +55,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sc .n{font:800 32px/1.15 var(--num);color:var(--yellow);font-variant-numeric:tabular-nums}
 .sc .n small{font:500 14px 'Noto Sans TC',sans-serif;color:#C9D2EC;margin-left:4px}
 .sc .l{font-size:14px;font-weight:700}.sc .c{font-size:13px;color:#C9D2EC}
-.ball{position:absolute;right:max(24px,calc((100vw - 1240px)/2 + 10px));top:40px;width:190px;height:290px;z-index:1}
+.ball{position:absolute;right:max(24px,calc((100vw - 1240px)/2 + 10px));top:120px;width:190px;height:290px;z-index:1}
 .ball div{width:180px;height:180px;animation:hop 1.5s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 100%}
 .ball svg{width:100%;height:100%;animation:spin 6s linear infinite}
 .ball b{position:absolute;left:30px;bottom:0;width:130px;height:18px;border-radius:50%;background:rgba(20,33,61,.18);animation:shd 1.5s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes hop{0%,100%{transform:translateY(90px) scale(1.06,.92)}50%{transform:translateY(0)}}
 @keyframes shd{50%{transform:scale(.55);opacity:.45}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:900px){.ball{width:80px;height:120px;top:14px;right:10px}.ball div{width:72px;height:72px}.ball b{width:50px;left:12px;height:8px}@keyframes hop{0%,100%{transform:translateY(38px)}50%{transform:translateY(0)}}}
+@media(max-width:1100px){.ball{width:80px;height:120px;top:14px;right:10px}.ball div{width:72px;height:72px}.ball b{width:50px;left:12px;height:8px}@keyframes hop{0%,100%{transform:translateY(38px)}50%{transform:translateY(0)}}}
 </style>
 <header class="hero" id="home">
   <div class="court" aria-hidden="true">
@@ -59,7 +71,11 @@ button,input,select,textarea{font:inherit;color:inherit}
   </div>
   <div class="hero-in">
     <span class="badge"><i></i>光聚雷霆成軍｜進度追蹤（可編輯）</span>
-    <h1>距 10/24 開季還有 <em id="h-days">—</em> 天，整體進度 <em id="h-pg">—</em></h1>
+    <h1>成軍倒數與整體進度</h1>
+    <div class="big">
+      <div class="bn"><div class="v"><span id="h-days">—</span><small>天</small></div><div class="k">距 2027/10/24 開季</div><div class="tr"><i id="h-tbar"></i></div><div class="s" id="h-tnote">—</div></div>
+      <div class="bn pg"><div class="v"><span id="h-pg">—</span><small>%</small></div><div class="k">整體進度（依工期加權）</div><div class="tr"><i id="h-pbar"></i></div><div class="s" id="h-pnote">—</div></div>
+    </div>
     <p class="sub">依 12/19 週進度表與組織職掌建議排程。點甘特圖上任一橫條、或到「工作清單」直接改日期、狀態與進度，所有數字會即時重算。</p>
     <div class="board">
       <div class="sc"><div class="n" id="b-doing">—</div><div class="l">進行中</div><div class="c">依目前狀態</div></div>
@@ -566,7 +582,13 @@ function hero(){
   const w=t=>Math.max(1,(P(t.e)-P(t.s))/DAY+1);
   const tot=ts.reduce((s,t)=>s+w(t),0)||1,done=ts.reduce((s,t)=>s+w(t)*(t.st==='done'?100:(+t.pg||0))/100,0);
   $('h-days').textContent=Math.max(0,Math.round((OPEN-TODAY)/DAY));
-  $('h-pg').textContent=Math.round(done/tot*100)+'%';
+  const pgp=Math.round(done/tot*100),PS=new Date(2026,11,21),tp=Math.max(0,Math.min(100,Math.round((TODAY-PS)/(OPEN-PS)*100)));
+  $('h-pg').textContent=pgp;
+  $('h-tbar').style.width=tp+'%';$('h-pbar').style.width=pgp+'%';
+  const left=Math.max(0,Math.round((OPEN-TODAY)/DAY)),all=Math.round((OPEN-PS)/DAY);
+  $('h-tnote').textContent=TODAY<PS?`計畫 12/21 啟動，全程 ${all} 天`:`時間已用 ${tp}%（${all-left}／${all} 天）`;
+  const gap=pgp-tp;
+  $('h-pnote').innerHTML=TODAY<PS?'計畫尚未啟動':gap<0?`落後時間進度 <b>${-gap} 個百分點</b>`:`領先或持平時間進度 <b class="ok">${gap} 個百分點</b>`;
   $('b-doing').textContent=ts.filter(t=>t.st==='doing').length;
   $('b-late').textContent=ts.filter(isLate).length;
   $('b-done').textContent=ts.filter(t=>t.st==='done').length;
