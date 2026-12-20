@@ -96,6 +96,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tab .k{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-size:13px}
 .tab[aria-selected=true]{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:2px 2px 0 var(--navy)}
 .tab[aria-selected=true] .k{background:#14213D;color:#fff}
+.tab.home{background:#14213D;border-color:#14213D;color:#fff;position:sticky;left:0;z-index:2;box-shadow:4px 0 0 var(--cream)}
+.tab.home .k{background:var(--orange);color:#fff;font-size:16px}
+.mini{position:sticky;right:0;z-index:2;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2.5px solid #14213D;background:#14213D;color:#fff;cursor:pointer;box-shadow:2px 2px 0 var(--orange),-6px 0 0 var(--cream);white-space:nowrap}
+.mini b{font:800 21px/1 var(--num);font-variant-numeric:tabular-nums;color:var(--orange)}
+.mini .pgv{color:var(--yellow)}
+.mini small{font-size:12px;color:#C9D2EC;font-weight:700}
+.mini i{width:2px;height:20px;background:#3A4468}
+.mini:hover{transform:translateY(-1px)}
+@media(max-width:560px){.mini{padding:0 12px;gap:5px}.mini .lb{display:none}.mini b{font-size:18px}.tab.home{padding-right:6px}.tab.home .ht{display:none}}
 .save{margin-left:auto;flex:none;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--peach);color:var(--ink2);white-space:nowrap}
 .save.ok{background:var(--green);color:#fff}.save.busy{background:var(--yellow);color:#14213D}.save.warn{background:var(--pink);color:#fff}
 main{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -121,12 +130,14 @@ main{max-width:1240px;margin:0 auto;padding:0 20px}
 </style>
 <nav class="tabbar" aria-label="分頁">
   <div class="tabs" role="tablist">
+    <button class="tab home" type="button" id="goHome" aria-label="回到首頁"><span class="k">⌂</span><span class="ht">首頁</span></button>
     <button class="tab" role="tab" data-tab="gantt" aria-selected="true"><span class="k">一</span>甘特圖</button>
     <button class="tab" role="tab" data-tab="list" aria-selected="false"><span class="k">二</span>工作清單與更新</button>
     <button class="tab" role="tab" data-tab="checks" aria-selected="false"><span class="k">三</span>檢查點與依賴</button>
     <button class="tab" role="tab" data-tab="hire" aria-selected="false"><span class="k">四</span>招募批次</button>
     <button class="tab" role="tab" data-tab="data" aria-selected="false"><span class="k">五</span>資料管理</button>
     <span class="save" id="save">載入中…</span>
+    <button class="mini" type="button" id="mini" title="回到首頁" aria-label="開季倒數與整體進度，點一下回到首頁"><small class="lb">倒數</small><b id="m-days">—</b><small>天</small><i></i><small class="lb">進度</small><b class="pgv" id="m-pg">—</b><small>%</small></button>
   </div>
 </nav>
 
@@ -586,7 +597,7 @@ function hero(){
   const tot=ts.reduce((s,t)=>s+w(t),0)||1,done=ts.reduce((s,t)=>s+w(t)*(t.st==='done'?100:(+t.pg||0))/100,0);
   $('h-days').textContent=Math.max(0,Math.round((OPEN-TODAY)/DAY));
   const pgp=Math.round(done/tot*100),PS=new Date(2026,11,21),tp=Math.max(0,Math.min(100,Math.round((TODAY-PS)/(OPEN-PS)*100)));
-  $('h-pg').textContent=pgp;
+  $('h-pg').textContent=pgp;$('m-pg').textContent=pgp;$('m-days').textContent=Math.max(0,Math.round((OPEN-TODAY)/DAY));
   $('h-tbar').style.width=tp+'%';$('h-pbar').style.width=pgp+'%';
   const left=Math.max(0,Math.round((OPEN-TODAY)/DAY)),all=Math.round((OPEN-PS)/DAY);
   $('h-tnote').textContent=TODAY<PS?`計畫 12/21 啟動，全程 ${all} 天`:`時間已用 ${tp}%（${all-left}／${all} 天）`;
@@ -863,6 +874,8 @@ function tab(k,scroll,init){
   if(scroll){const h=$('home');scrollTo({top:h.offsetTop+h.offsetHeight,behavior:'smooth'})}
 }
 document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab,true));
+const toTop=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+$('goHome').onclick=toTop;$('mini').onclick=toTop;
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(['gantt','list','checks','hire','data'].includes(k))tab(k)});
 
 function renderAll(){hero();gantt();list();checks();logView()}
